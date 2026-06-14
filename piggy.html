@@ -1,0 +1,135 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>A little surprise for you 🐷</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet"/>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #fff5f9;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+  .wrap { text-align: center; max-width: 380px; width: 100%; }
+  .title { font-size: 1.1rem; color: #b07090; margin-bottom: 0.2rem; }
+  .subtitle { font-size: 0.85rem; color: #c8a0b8; margin-bottom: 1.5rem; }
+  .pig-area {
+    position: relative; width: 220px; height: 220px;
+    margin: 0 auto 1.5rem; cursor: pointer; user-select: none;
+    transition: transform 0.1s;
+  }
+  .pig-area:active { transform: scale(0.93); }
+  .speech {
+    display: none;
+    background: #fff0f6;
+    border: 2px solid #f5a0cc;
+    border-radius: 20px;
+    padding: 0.75rem 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #b03070;
+    max-width: 300px;
+    margin: 0 auto 1rem;
+    line-height: 1.5;
+    animation: popin 0.3s ease;
+  }
+  .speech.show { display: block; }
+  @keyframes popin {
+    from { transform: scale(0.6); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+  }
+  .hearts {
+    font-size: 1.6rem;
+    letter-spacing: 6px;
+    min-height: 2.2rem;
+    margin-bottom: 0.5rem;
+  }
+  .tap-hint { font-size: 0.82rem; color: #c8a0b8; margin-bottom: 0.4rem; }
+  .count { font-size: 0.8rem; color: #d08090; margin-top: 0.5rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="title">tap kori dia piggy tu🐷</p>
+  <p class="subtitle">she has something to tell you...</p>
+ 
+  <div class="pig-area" id="pig" onclick="squeal()">
+    <svg viewBox="0 0 220 220" width="220" height="220" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="110" cy="125" rx="78" ry="72" fill="#ffb6c8"/>
+      <ellipse cx="76" cy="68" rx="28" ry="32" fill="#ffb6c8"/>
+      <ellipse cx="144" cy="68" rx="28" ry="32" fill="#ffb6c8"/>
+      <ellipse cx="76" cy="62" rx="18" ry="22" fill="#ff91aa"/>
+      <ellipse cx="144" cy="62" rx="18" ry="22" fill="#ff91aa"/>
+      <ellipse cx="110" cy="118" rx="72" ry="66" fill="#ffc8d8"/>
+      <ellipse cx="110" cy="148" rx="44" ry="36" fill="#ffaac0"/>
+      <ellipse cx="101" cy="152" rx="10" ry="7" fill="#d06080"/>
+      <ellipse cx="119" cy="152" rx="10" ry="7" fill="#d06080"/>
+      <circle cx="101" cy="152" r="3.5" fill="#7a2040"/>
+      <circle cx="119" cy="152" r="3.5" fill="#7a2040"/>
+      <ellipse cx="86" cy="108" rx="13" ry="15" fill="white"/>
+      <ellipse cx="134" cy="108" rx="13" ry="15" fill="white"/>
+      <circle cx="88" cy="110" r="7" fill="#2d1a3a"/>
+      <circle cx="136" cy="110" r="7" fill="#2d1a3a"/>
+      <circle cx="90" cy="107" r="2.5" fill="white"/>
+      <circle cx="138" cy="107" r="2.5" fill="white"/>
+      <path d="M96 130 Q110 142 124 130" stroke="#c05070" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M58 50 Q50 30 66 28 Q60 44 72 46" fill="#ff91aa"/>
+      <path d="M162 50 Q170 30 154 28 Q160 44 148 46" fill="#ff91aa"/>
+      <ellipse cx="65" cy="184" rx="20" ry="10" fill="#ffb6c8" transform="rotate(-20,65,184)"/>
+      <ellipse cx="155" cy="184" rx="20" ry="10" fill="#ffb6c8" transform="rotate(20,155,184)"/>
+      <ellipse id="blush-l" cx="74" cy="124" rx="14" ry="9" fill="#ff7aaa" opacity="0" style="transition:opacity 0.3s"/>
+      <ellipse id="blush-r" cx="146" cy="124" rx="14" ry="9" fill="#ff7aaa" opacity="0" style="transition:opacity 0.3s"/>
+    </svg>
+  </div>
+ 
+  <div class="speech" id="speech"></div>
+  <div class="hearts" id="hearts"></div>
+  <p class="tap-hint" id="hint">tap piggy to start!</p>
+  <p class="count" id="count"></p>
+</div>
+ 
+<script>
+const msgs = [
+  "tumi bohut cute hathi beh! 💕",
+  "Done and dusted love you beh xt! 🐷",
+  "Love you ma ka suda!",
+  " You're my favourite human ever buli navabiba!",
+  "You're 100% my favourite person. Pinky promise ru belag lorar lgt ulai najaba bahirot sivasish r lgt! 🐷"
+];
+const hearts = ["💕","💖","💗","💓","🌸","✨","🥰","💝","💞"];
+let clickCount = 0, msgIdx = 0;
+ 
+function squeal() {
+  clickCount++;
+  const speech = document.getElementById('speech');
+  const heartsEl = document.getElementById('hearts');
+  const bl = document.getElementById('blush-l');
+  const br = document.getElementById('blush-r');
+ 
+  speech.textContent = msgs[msgIdx % msgs.length];
+  speech.classList.remove('show');
+  void speech.offsetWidth;
+  speech.classList.add('show');
+ 
+  const h = hearts[msgIdx % hearts.length];
+  heartsEl.textContent = h + ' ' + h + ' ' + h;
+ 
+  bl.style.opacity = '0.55';
+  br.style.opacity = '0.55';
+  setTimeout(() => { bl.style.opacity = '0'; br.style.opacity = '0'; }, 1200);
+ 
+  document.getElementById('hint').textContent = 'keep tapping!';
+  document.getElementById('count').textContent = "she oink'd " + clickCount + " time" + (clickCount === 1 ? '' : 's') + " for you";
+  msgIdx++;
+}
+</script>
+</body>
+</html>
